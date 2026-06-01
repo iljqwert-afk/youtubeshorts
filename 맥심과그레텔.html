@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>맥심과 그레텔 🍪 비밀 레시피의 숲</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   맥심과 그레텔 - Storybook CSS
+   Maxim Yellow: #FFD400, deep #F2B400
+   Beige: #FAF1E0  Brown: #5C3A1E  Cream: #FFF8E7
+   ========================================= */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --maxim-yellow: #FFD400;
+  --maxim-yellow-deep: #F2B400;
+  --beige: #FAF1E0;
+  --cream: #FFF8E7;
+  --brown: #5C3A1E;
+  --brown-soft: #8B5A2B;
+  --brown-light: #C68642;
+  --pink-soft: #FFD9B8;
+  --shadow: 0 6px 20px rgba(92,58,30,.18);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Gaegu', 'Jua', sans-serif;
+  background: var(--beige);
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== SCENE BASE ========== */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s ease;
+  overflow: hidden;
+}
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* ========== LANDING ========== */
+.landing-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,212,0,.25), transparent 60%),
+    linear-gradient(180deg, #FFF5D1 0%, #FAE3B0 50%, #E8C77E 100%);
+}
+.landing-bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 80%, #D4A574 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 75%, #D4A574 0 80px, transparent 81px),
+    radial-gradient(circle at 50% 95%, #B07840 0 200px, transparent 201px);
+  opacity: .4;
+}
+.landing-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(92,58,30,.25) 100%);
+  pointer-events: none;
+}
+.landing-content {
+  position: relative; z-index: 2;
+  height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px;
+}
+.title-wrap {
+  background: rgba(255,248,231,.85);
+  backdrop-filter: blur(8px);
+  border: 4px dashed var(--brown-light);
+  border-radius: 32px;
+  padding: 40px 60px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.title-wrap::before, .title-wrap::after {
+  content: "🍪";
+  position: absolute;
+  font-size: 38px;
+  top: -22px;
+}
+.title-wrap::before { left: -22px; transform: rotate(-15deg); }
+.title-wrap::after { right: -22px; transform: rotate(15deg); content: "☕"; }
+
+.subtitle {
+  font-family: 'Nanum Pen Script', cursive;
+  font-size: 28px;
+  color: var(--brown-soft);
+  letter-spacing: 2px;
+}
+.main-title {
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 700;
+  margin: 8px 0;
+  text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(92,58,30,.15);
+}
+.title-yellow {
+  color: var(--maxim-yellow-deep);
+  text-shadow: 3px 3px 0 var(--brown), 6px 6px 0 rgba(92,58,30,.2);
+}
+.title-brown { color: var(--brown); }
+.tagline {
+  font-size: 22px;
+  color: var(--brown-soft);
+  margin-top: 8px;
+}
+
+.start-btn {
+  margin-top: 40px;
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--maxim-yellow);
+  color: var(--brown);
+  border: 4px solid var(--brown);
+  border-radius: 50px;
+  padding: 18px 42px;
+  font-family: 'Jua', sans-serif;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--brown), 0 10px 30px rgba(92,58,30,.3);
+  transition: transform .15s, box-shadow .15s;
+}
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--brown), 0 14px 30px rgba(92,58,30,.4); }
+.start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--brown); }
+
+/* Floating decorations */
+.floating-bean {
+  position: absolute;
+  font-size: 36px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(2px 4px 4px rgba(0,0,0,.15));
+}
+.bean1 { top: 15%; left: 10%; animation-delay: 0s; }
+.bean2 { top: 25%; right: 12%; animation-delay: 1s; font-size: 44px; }
+.bean3 { bottom: 20%; left: 15%; animation-delay: 2s; font-size: 40px; }
+.bean4 { top: 40%; left: 8%; animation-delay: 1.5s; font-size: 28px; }
+.bean5 { bottom: 30%; right: 10%; animation-delay: 0.5s; font-size: 42px; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* ========== FOREST SCENE ========== */
+.forest-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(135,200,167,.2) 0%, rgba(201,166,107,.15) 100%),
+    url('https://www.genspark.ai/api/files/s/PNrabBbg') center/cover no-repeat,
+    linear-gradient(180deg, #87C8A7 0%, #A8D89B 30%, #DCC68C 70%, #C9A66B 100%);
+}
+.forest-bg::after {
+  content: "";
+  display: none;
+}
+@keyframes house-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+.forest-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(60,40,20,.25) 100%);
+  pointer-events: none;
+}
+
+/* Hidden treats */
+.hidden-treat {
+  position: absolute;
+  width: 60px; height: 60px;
+  cursor: pointer;
+  z-index: 5;
+  filter: drop-shadow(0 0 8px var(--maxim-yellow)) drop-shadow(0 0 16px var(--maxim-yellow));
+  animation: treat-glow 1.5s ease-in-out infinite;
+  transition: transform .3s;
+}
+.hidden-treat:hover { transform: scale(1.2) rotate(5deg); }
+.hidden-treat.collected {
+  animation: collect-anim .8s forwards;
+  pointer-events: none;
+}
+@keyframes treat-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--maxim-yellow)) drop-shadow(0 0 12px var(--maxim-yellow)); }
+  50% { filter: drop-shadow(0 0 12px var(--maxim-yellow)) drop-shadow(0 0 24px var(--maxim-yellow)); }
+}
+@keyframes collect-anim {
+  0% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0) translateY(-100px); opacity: 0; }
+}
+.treat-svg { width: 100%; height: 100%; }
+
+/* Progress bar */
+.forest-progress {
+  position: absolute;
+  top: 30px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,248,231,.95);
+  border: 3px solid var(--brown);
+  border-radius: 50px;
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+.progress-track {
+  width: 160px; height: 14px;
+  background: var(--pink-soft);
+  border-radius: 50px;
+  overflow: hidden;
+  border: 2px solid var(--brown);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--maxim-yellow), var(--maxim-yellow-deep));
+  transition: width .6s ease;
+}
+
+/* ========== FAIRY GUIDE ========== */
+.fairy-guide {
+  position: absolute;
+  bottom: 30px; left: 30px;
+  z-index: 20;
+  display: flex; align-items: flex-end; gap: 12px;
+  animation: fairy-float 3s ease-in-out infinite;
+}
+@keyframes fairy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.fairy-emoji {
+  width: 90px; height: 90px;
+  background: url('https://www.genspark.ai/api/files/s/f8AGh1My') center/contain no-repeat;
+  filter: drop-shadow(0 0 12px var(--maxim-yellow));
+  font-size: 0;
+}
+.fairy-emoji::before {
+  /* Fallback emoji if image fails */
+  content: "\1F9DA";
+  font-size: 70px;
+  opacity: 0;
+}
+.fairy-bubble {
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 20px 20px 20px 4px;
+  padding: 14px 20px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brown);
+  max-width: 280px;
+  position: relative;
+  box-shadow: var(--shadow);
+  line-height: 1.4;
+}
+.fairy-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 20px;
+  width: 0; height: 0;
+  border: 10px solid transparent;
+  border-top-color: var(--cream);
+  border-bottom: 0;
+}
+.fairy-bubble b { color: var(--maxim-yellow-deep); }
+
+.house-fairy {
+  bottom: auto;
+  top: 20px;
+  right: 20px;
+  left: auto;
+}
+.house-fairy .fairy-bubble {
+  border-radius: 20px 20px 4px 20px;
+}
+.community-fairy {
+  bottom: 30px;
+  right: 30px;
+  left: auto;
+}
+
+/* ========== POPUP OVERLAYS ========== */
+.popup-overlay {
+  position: fixed; inset: 0;
+  background: rgba(60,40,20,.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.popup-overlay.active { display: flex; animation: fade-in .3s; }
+@keyframes fade-in { from {opacity:0;} to {opacity:1;} }
+
+.popup-card {
+  background: var(--cream);
+  border: 5px solid var(--brown);
+  border-radius: 32px;
+  padding: 40px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  animation: popup-bounce .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popup-bounce {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.storybook-popup {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(212,165,116,.05) 20px 21px),
+    var(--cream);
+}
+.popup-deco { font-size: 60px; margin-bottom: 8px; }
+.popup-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 32px;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+.popup-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 16px 0;
+}
+.popup-divider::before, .popup-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brown-light), transparent);
+}
+.popup-divider span {
+  color: var(--maxim-yellow-deep);
+  font-size: 22px;
+}
+.popup-text {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+.popup-text .hl {
+  background: linear-gradient(transparent 60%, var(--maxim-yellow) 60%);
+  padding: 0 4px;
+}
+.popup-btn {
+  background: var(--maxim-yellow);
+  color: var(--brown);
+  border: 3px solid var(--brown);
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--brown);
+  transition: transform .15s, box-shadow .15s;
+}
+.popup-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--brown); }
+.popup-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brown); }
+.popup-btn.small { padding: 10px 22px; font-size: 17px; }
+
+.celebrate-popup {
+  background: linear-gradient(135deg, #FFF8E7 0%, #FFEAA8 100%);
+}
+.confetti {
+  font-size: 60px;
+  animation: spin 2s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+/* ========== SCROLL (RECIPE) POPUP ========== */
+.scroll-card {
+  background: #F5E6C8;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(180,140,90,.1) 28px 29px);
+  border: none;
+  border-radius: 12px;
+  max-width: 540px;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  animation: popup-bounce .5s cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+}
+.scroll-top, .scroll-bottom {
+  height: 30px;
+  background: linear-gradient(180deg, #8B5A2B, #5C3A1E);
+  border-radius: 16px;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,.3), 0 4px 8px rgba(0,0,0,.3);
+}
+.scroll-top { border-radius: 16px 16px 0 0; }
+.scroll-bottom { border-radius: 0 0 16px 16px; }
+.scroll-body {
+  padding: 32px 40px;
+  text-align: center;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+.scroll-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 32px;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.scroll-divider {
+  margin: 12px 0 20px;
+  color: var(--maxim-yellow-deep);
+  font-family: 'Nanum Pen Script', cursive;
+  font-size: 22px;
+}
+.scroll-ingredients {
+  background: rgba(255,212,0,.15);
+  border: 2px dashed var(--brown-light);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 18px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 17px;
+}
+.scroll-steps {
+  text-align: left;
+  padding-left: 24px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+.scroll-steps li {
+  margin-bottom: 10px;
+  padding-left: 6px;
+}
+.scroll-steps li::marker {
+  color: var(--maxim-yellow-deep);
+  font-weight: 700;
+}
+
+/* ========== HOUSE INTERIOR ========== */
+.house-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(176,120,64,.15) 0%, rgba(92,58,30,.2) 100%),
+    url('https://www.genspark.ai/api/files/s/7FyxOF6i') center/cover no-repeat,
+    linear-gradient(180deg, #B07840 0%, #8B5A2B 50%, #5C3A1E 100%);
+}
+.house-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center 70%, rgba(255,212,0,.15), transparent 60%);
+  pointer-events: none;
+}
+
+/* Player character */
+.player {
+  position: absolute;
+  width: 70px; height: 70px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  transition: top .15s linear, left .15s linear;
+  pointer-events: none;
+}
+.player-sprite {
+  width: 80px; height: 80px;
+  background: url('https://www.genspark.ai/api/files/s/Q2C7wAUr') center/contain no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.4));
+  animation: player-bob 0.5s ease-in-out infinite;
+  font-size: 0;
+}
+@keyframes player-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.player-shadow {
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 50px; height: 12px;
+  background: radial-gradient(ellipse, rgba(0,0,0,.5), transparent 70%);
+  z-index: -1;
+}
+
+/* Recipe icons */
+.recipe-icon {
+  position: absolute;
+  width: 80px; height: 100px;
+  cursor: pointer;
+  z-index: 30;
+  filter: drop-shadow(0 0 10px var(--maxim-yellow)) drop-shadow(0 0 20px var(--maxim-yellow));
+  animation: treat-glow 1.8s ease-in-out infinite;
+  transition: transform .3s;
+  text-align: center;
+}
+.recipe-icon svg { width: 100%; height: 80px; }
+.recipe-icon:hover { transform: scale(1.15) translateY(-4px); }
+.recipe-icon.found {
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+  animation: none;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.recipe-label {
+  display: block;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 12px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brown);
+  padding: 2px 6px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Recipe progress slots */
+.recipe-progress {
+  position: absolute;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 14px;
+  z-index: 40;
+}
+.recipe-slot {
+  width: 60px; height: 60px;
+  background: rgba(255,248,231,.4);
+  border: 3px dashed var(--cream);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  filter: grayscale(1) opacity(0.4);
+  transition: all .5s;
+}
+.recipe-slot.found {
+  background: var(--maxim-yellow);
+  border: 3px solid var(--brown);
+  filter: none;
+  animation: slot-pop .6s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 0 20px var(--maxim-yellow);
+}
+@keyframes slot-pop {
+  0% { transform: scale(0.5) rotate(0); }
+  60% { transform: scale(1.3) rotate(360deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* ========== JOYSTICK ========== */
+.joystick-container {
+  position: absolute;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  text-align: center;
+}
+.joystick-base {
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(255,248,231,.9), rgba(255,212,0,.4));
+  border: 4px solid var(--brown);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: var(--shadow), inset 0 0 20px rgba(92,58,30,.2);
+  touch-action: none;
+  user-select: none;
+}
+.joystick-stick {
+  width: 60px; height: 60px;
+  background: radial-gradient(circle, var(--maxim-yellow), var(--maxim-yellow-deep));
+  border: 4px solid var(--brown);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  cursor: grab;
+  transition: transform .05s;
+}
+.joystick-stick:active { cursor: grabbing; }
+.joystick-hint {
+  font-family: 'Gaegu', sans-serif;
+  font-size: 16px;
+  color: var(--cream);
+  margin-top: 8px;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,.5);
+}
+
+/* ========== COMMUNITY ========== */
+.community-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #FFF5D1 0%, #FAE3B0 100%);
+}
+.community-bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,212,0,.2) 0 100px, transparent 101px),
+    radial-gradient(circle at 90% 90%, rgba(255,212,0,.2) 0 120px, transparent 121px);
+}
+#scene-community { overflow-y: auto; }
+.community-header {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+.community-header h1 {
+  font-family: 'Jua', sans-serif;
+  font-size: 38px;
+  color: var(--brown);
+  text-shadow: 2px 2px 0 var(--maxim-yellow);
+}
+.community-header p {
+  font-size: 18px; color: var(--brown-soft);
+  margin-top: 8px;
+}
+
+.community-grid {
+  position: relative; z-index: 2;
+  max-width: 1200px;
+  margin: 20px auto 100px;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+}
+@media (max-width: 900px) {
+  .community-grid { grid-template-columns: 1fr; }
+}
+
+.community-card {
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.community-card h3 {
+  font-family: 'Jua', sans-serif;
+  font-size: 24px;
+  color: var(--brown);
+  margin-bottom: 20px;
+  text-align: center;
+}
+.write-card label {
+  display: block;
+  margin-bottom: 14px;
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+  color: var(--brown);
+}
+.write-card label span { display:block; font-size: 16px; margin-bottom: 4px; }
+.write-card input, .write-card textarea {
+  width: 100%;
+  border: 2px solid var(--brown-light);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 16px;
+  background: #fff;
+  color: var(--brown);
+  resize: vertical;
+}
+.write-card input:focus, .write-card textarea:focus {
+  outline: none;
+  border-color: var(--maxim-yellow-deep);
+  box-shadow: 0 0 0 4px rgba(255,212,0,.2);
+}
+.write-card .popup-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.gallery-hint {
+  text-align: center;
+  font-family: 'Gaegu', sans-serif;
+  color: var(--brown-soft);
+  font-size: 16px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.recipe-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.gallery-card-item {
+  background: #fff;
+  border: 3px solid var(--brown-light);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.gallery-card-item.hidden-recipe {
+  border-color: var(--maxim-yellow);
+  box-shadow: 0 0 12px var(--maxim-yellow), 0 0 24px rgba(255,212,0,.4);
+  animation: treat-glow 2s ease-in-out infinite;
+}
+.gallery-card-item:hover { transform: translateY(-4px); }
+.gallery-card-item.hidden-recipe.revealed {
+  animation: none;
+  box-shadow: var(--shadow);
+}
+.gallery-icon {
+  font-size: 48px;
+  margin-bottom: 6px;
+}
+.gallery-icon svg { width: 60px; height: 60px; }
+.gallery-meta {
+  display: flex; flex-direction: column;
+  font-family: 'Gaegu', sans-serif;
+}
+.gallery-author {
+  font-size: 13px;
+  color: var(--brown-soft);
+}
+.gallery-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* ========== BACK BUTTON ========== */
+.back-btn {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brown);
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 3px 0 var(--brown);
+}
+.back-btn:hover { transform: translateY(-1px); }
+.back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brown); }
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--brown);
+  color: var(--cream);
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 3px solid var(--maxim-yellow);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  z-index: 200;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ========== SCROLL FOR COMMUNITY ========== */
+#scene-community.active { overflow-y: auto; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--beige); }
+::-webkit-scrollbar-thumb { background: var(--brown-light); border-radius: 10px; }
+
+</style>
+</head>
+<body>
+
+<!-- ============ SCENE 1: LANDING ============ -->
+<section id="scene-landing" class="scene active">
+  <div class="landing-bg"></div>
+  <div class="landing-vignette"></div>
+  <div class="landing-content">
+    <div class="title-wrap">
+      <p class="subtitle">동화 속 비밀 레시피의 숲</p>
+      <h1 class="main-title">
+        <span class="title-yellow">맥심</span>과 <span class="title-brown">그레텔</span>
+      </h1>
+      <p class="tagline">🍪 과자집에 숨겨진 3개의 비밀 레시피를 찾아라 🍪</p>
+    </div>
+    <button class="start-btn" onclick="goToScene('scene-forest')">
+      <span>모험 시작하기</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="floating-bean bean1">☕</div>
+    <div class="floating-bean bean2">🍪</div>
+    <div class="floating-bean bean3">🍬</div>
+    <div class="floating-bean bean4">✨</div>
+    <div class="floating-bean bean5">🍭</div>
+  </div>
+</section>
+
+<!-- ============ SCENE 2: FOREST PATH ============ -->
+<section id="scene-forest" class="scene">
+  <div class="forest-bg"></div>
+  <div class="forest-overlay"></div>
+
+  <!-- Hidden treats to find -->
+  <div class="hidden-treat" data-id="t1" style="top: 45%; left: 18%;" onclick="collectTreat(this)">
+    <svg viewBox="0 0 60 60" class="treat-svg">
+      <circle cx="30" cy="30" r="22" fill="#D2691E" stroke="#FFD400" stroke-width="3"/>
+      <circle cx="22" cy="24" r="3" fill="#5C2C0C"/>
+      <circle cx="36" cy="28" r="3" fill="#5C2C0C"/>
+      <circle cx="28" cy="38" r="3" fill="#5C2C0C"/>
+      <circle cx="40" cy="40" r="3" fill="#5C2C0C"/>
+    </svg>
+  </div>
+  <div class="hidden-treat" data-id="t2" style="top: 62%; left: 42%;" onclick="collectTreat(this)">
+    <svg viewBox="0 0 60 60" class="treat-svg">
+      <rect x="14" y="20" width="32" height="20" rx="4" fill="#FF6B9D" stroke="#FFD400" stroke-width="3"/>
+      <path d="M14 30 L4 22 L4 38 Z" fill="#FF6B9D" stroke="#FFD400" stroke-width="3"/>
+      <path d="M46 30 L56 22 L56 38 Z" fill="#FF6B9D" stroke="#FFD400" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="hidden-treat" data-id="t3" style="top: 38%; left: 70%;" onclick="collectTreat(this)">
+    <svg viewBox="0 0 60 60" class="treat-svg">
+      <circle cx="30" cy="22" r="14" fill="#FF4D6D" stroke="#FFD400" stroke-width="3"/>
+      <rect x="28" y="34" width="4" height="22" fill="#8B5A2B"/>
+    </svg>
+  </div>
+
+  <!-- Maxim fairy guide -->
+  <div class="fairy-guide" id="forestFairy">
+    <div class="fairy-emoji">🧚</div>
+    <div class="fairy-bubble" id="fairyBubble">
+      안녕! 나는 맥심 요정이야 ✨<br>
+      숲 속에 숨겨진 <b>노란빛이 도는 과자들</b>을 찾아 클릭해봐! 🍪
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="forest-progress">
+    <span>🍬 발견한 과자</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="treatProgress"></div>
+    </div>
+    <span id="treatCount">0 / 3</span>
+  </div>
+
+  <!-- Back button -->
+  <button class="back-btn" onclick="goToScene('scene-landing')">← 처음으로</button>
+</section>
+
+<!-- ============ SCENE 3: HOUSE ENTRANCE POPUP ============ -->
+<div id="entrance-popup" class="popup-overlay">
+  <div class="popup-card storybook-popup">
+    <div class="popup-deco">📜</div>
+    <h2 class="popup-title">과자집에 도착했어요!</h2>
+    <div class="popup-divider">
+      <span>✦</span>
+    </div>
+    <p class="popup-text">
+      과자집 안에는 <b class="hl">맥심의 비밀 레시피 3개</b>가<br>
+      꼭꼭 숨겨져 있어요!<br><br>
+      🍰 <b>맥심 무스 타르트</b><br>
+      🍨 <b>카라멜 아포가토</b><br>
+      🍮 <b>맥심 푸딩</b><br><br>
+      모두 찾아서 너만의 디저트를 완성해봐 💛
+    </p>
+    <button class="popup-btn" onclick="enterHouse()">
+      🚪 과자집 안으로 들어가기
+    </button>
+  </div>
+</div>
+
+<!-- ============ SCENE 4: HOUSE INTERIOR (Joystick game) ============ -->
+<section id="scene-house" class="scene">
+  <div class="house-bg"></div>
+  <div class="house-overlay"></div>
+
+  <!-- Player character (Gretel) -->
+  <div class="player" id="player">
+    <div class="player-shadow"></div>
+    <div class="player-sprite">👧</div>
+  </div>
+
+  <!-- Hidden recipe icons -->
+  <div class="recipe-icon" data-recipe="tart" style="top: 30%; left: 15%;" onclick="findRecipe('tart')">
+    <svg viewBox="0 0 80 80">
+      <ellipse cx="40" cy="55" rx="28" ry="14" fill="#C68642" stroke="#FFD400" stroke-width="3"/>
+      <ellipse cx="40" cy="50" rx="26" ry="12" fill="#8B5A2B"/>
+      <ellipse cx="40" cy="42" rx="22" ry="10" fill="#4A2C1A"/>
+      <circle cx="32" cy="40" r="2" fill="#FFF" opacity="0.6"/>
+      <circle cx="44" cy="38" r="1.5" fill="#FFF" opacity="0.6"/>
+    </svg>
+    <span class="recipe-label">맥심무스 타르트</span>
+  </div>
+
+  <div class="recipe-icon" data-recipe="affogato" style="top: 50%; left: 50%;" onclick="findRecipe('affogato')">
+    <svg viewBox="0 0 80 80">
+      <path d="M25 35 L55 35 L52 65 Q40 72 28 65 Z" fill="#F5E6D3" stroke="#FFD400" stroke-width="3"/>
+      <circle cx="40" cy="32" r="14" fill="#FFF8E7" stroke="#FFD400" stroke-width="2"/>
+      <circle cx="40" cy="30" r="10" fill="#FFFFFF"/>
+      <path d="M30 28 Q40 20 50 28" stroke="#C68642" stroke-width="3" fill="none"/>
+    </svg>
+    <span class="recipe-label">카라멜 아포가토</span>
+  </div>
+
+  <div class="recipe-icon" data-recipe="pudding" style="top: 70%; left: 78%;" onclick="findRecipe('pudding')">
+    <svg viewBox="0 0 80 80">
+      <path d="M22 32 L58 32 L52 62 Q40 70 28 62 Z" fill="#D4A574" stroke="#FFD400" stroke-width="3"/>
+      <ellipse cx="40" cy="32" rx="18" ry="5" fill="#8B5A2B"/>
+      <path d="M30 30 Q35 25 40 28 Q45 25 50 30" stroke="#5C2C0C" stroke-width="2" fill="none"/>
+    </svg>
+    <span class="recipe-label">맥심 푸딩</span>
+  </div>
+
+  <!-- Maxim fairy guide in house -->
+  <div class="fairy-guide house-fairy" id="houseFairy">
+    <div class="fairy-emoji">🧚</div>
+    <div class="fairy-bubble" id="houseFairyBubble">
+      아래 <b>조이스틱</b>으로 그레텔을 움직여봐! 🕹️<br>
+      노랗게 빛나는 <b>3가지 디저트 아이콘</b>을 찾아 클릭해줘 ✨
+    </div>
+  </div>
+
+  <!-- Recipe progress -->
+  <div class="recipe-progress">
+    <div class="recipe-slot" id="slot-tart">🍰</div>
+    <div class="recipe-slot" id="slot-affogato">🍨</div>
+    <div class="recipe-slot" id="slot-pudding">🍮</div>
+  </div>
+
+  <!-- Virtual Joystick -->
+  <div class="joystick-container">
+    <div class="joystick-base" id="joystickBase">
+      <div class="joystick-stick" id="joystickStick"></div>
+    </div>
+    <p class="joystick-hint">드래그해서 이동</p>
+  </div>
+
+  <button class="back-btn" onclick="goToScene('scene-forest')">← 숲으로</button>
+</section>
+
+<!-- ============ RECIPE SCROLL POPUP ============ -->
+<div id="recipe-popup" class="popup-overlay">
+  <div class="scroll-card">
+    <div class="scroll-top"></div>
+    <div class="scroll-body">
+      <h2 id="recipe-title" class="scroll-title">레시피</h2>
+      <div class="scroll-divider">
+        <span>✦ 비밀 레시피 ✦</span>
+      </div>
+      <div id="recipe-ingredients" class="scroll-ingredients"></div>
+      <ol id="recipe-steps" class="scroll-steps"></ol>
+      <button class="popup-btn small" onclick="closeRecipe()">알겠어! 다음 레시피 찾기 🔍</button>
+    </div>
+    <div class="scroll-bottom"></div>
+  </div>
+</div>
+
+<!-- ============ COMPLETION POPUP ============ -->
+<div id="complete-popup" class="popup-overlay">
+  <div class="popup-card celebrate-popup">
+    <div class="confetti">🎉</div>
+    <h2 class="popup-title">🎊 비밀 레시피 완성! 🎊</h2>
+    <div class="popup-divider"><span>✦</span></div>
+    <p class="popup-text">
+      그레텔, 정말 멋져!<br>
+      <b class="hl">3개의 비밀 레시피</b>를 모두 찾았어요 💛<br><br>
+      이제 너만의 <b>맥심 디저트 레시피</b>를<br>
+      세상에 공개할 수 있어!<br>
+      그리고 다른 친구들이 숨겨둔<br>
+      <b>비밀 레시피</b>도 함께 찾아보자 ✨
+    </p>
+    <button class="popup-btn" onclick="goToCommunity()">
+      📖 레시피 공유 마을로 가기
+    </button>
+  </div>
+</div>
+
+<!-- ============ SCENE 5: COMMUNITY ============ -->
+<section id="scene-community" class="scene">
+  <div class="community-bg"></div>
+
+  <header class="community-header">
+    <h1>📖 맥심과 그레텔의 레시피 마을</h1>
+    <p>너만의 맥심 레시피를 공유하고, 친구들의 비밀 레시피도 찾아보자!</p>
+  </header>
+
+  <div class="community-grid">
+    <!-- Write your own recipe -->
+    <div class="community-card write-card">
+      <h3>✍️ 나만의 맥심 레시피 등록하기</h3>
+      <label>
+        <span>레시피 이름</span>
+        <input type="text" id="myRecipeName" placeholder="예) 맥심 티라미수">
+      </label>
+      <label>
+        <span>닉네임</span>
+        <input type="text" id="myNickname" placeholder="예) 그레텔러버">
+      </label>
+      <label>
+        <span>레시피 (재료 & 만드는 법)</span>
+        <textarea id="myRecipeBody" rows="6" placeholder="예) 맥심 1스틱, 우유 200ml, 휘핑크림..."></textarea>
+      </label>
+      <button class="popup-btn" onclick="publishRecipe()">🌟 전체공개로 등록하기</button>
+    </div>
+
+    <!-- Recipe gallery -->
+    <div class="community-card gallery-card">
+      <h3>🔍 친구들의 숨겨진 레시피</h3>
+      <p class="gallery-hint">
+        🧚 노랗게 빛나는 카드를 클릭하면<br>다른 그레텔의 비밀 레시피가 나와요!
+      </p>
+      <div class="recipe-gallery" id="recipeGallery">
+        <!-- Hidden community recipes -->
+        <div class="gallery-card-item hidden-recipe" onclick="openCommunityRecipe('dalgona')">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 80 80">
+              <ellipse cx="40" cy="58" rx="26" ry="6" fill="#3D2817" />
+              <rect x="16" y="32" width="48" height="28" rx="4" fill="#5C3A1E" stroke="#FFD400" stroke-width="3"/>
+              <path d="M18 32 Q40 12 62 32" fill="#E8C77E" stroke="#FFD400" stroke-width="3"/>
+              <circle cx="30" cy="22" r="2" fill="#FFF" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-author">@coffee_holic</span>
+            <span class="gallery-title">???</span>
+          </div>
+        </div>
+        <div class="gallery-card-item hidden-recipe" onclick="openCommunityRecipe('yogurtIce')">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 80 80">
+              <rect x="28" y="20" width="24" height="40" rx="6" fill="#F5E6D3" stroke="#FFD400" stroke-width="3"/>
+              <rect x="28" y="20" width="24" height="20" rx="6" fill="#8B5A2B"/>
+              <rect x="36" y="58" width="8" height="14" fill="#C68642"/>
+              <circle cx="36" cy="30" r="1.5" fill="#FFF" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-author">@morning_bear</span>
+            <span class="gallery-title">???</span>
+          </div>
+        </div>
+        <!-- Sample static cards -->
+        <div class="gallery-card-item static-card">
+          <div class="gallery-icon">🍫</div>
+          <div class="gallery-meta">
+            <span class="gallery-author">@brownie_kim</span>
+            <span class="gallery-title">맥심 브라우니</span>
+          </div>
+        </div>
+        <div class="gallery-card-item static-card">
+          <div class="gallery-icon">🥤</div>
+          <div class="gallery-meta">
+            <span class="gallery-author">@ice_latte</span>
+            <span class="gallery-title">맥심 아이스 라떼</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fairy in community -->
+  <div class="fairy-guide community-fairy">
+    <div class="fairy-emoji">🧚</div>
+    <div class="fairy-bubble">
+      너만의 레시피를 등록하고<br>
+      친구들의 <b>숨겨진 레시피</b>도 찾아봐! 💛
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="goToScene('scene-house')">← 과자집으로</button>
+</section>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================
+   맥심과 그레텔 - Interactive Script
+   ============================================================ */
+
+// ---------- RECIPES ----------
+const RECIPES = {
+  tart: {
+    title: "🍰 맥심 무스 타르트",
+    ingredients: "맥심 커피스틱, 따뜻한 물, 다이제 과자, 종이컵, 계란",
+    steps: [
+      "맥심을 소량의 따뜻한 물에 녹여 진한 맥심 용액을 만들어요.",
+      "다이제 과자를 비닐봉지에 넣어 부순 뒤, 맥심 용액을 조금씩 넣으며 반죽으로 뭉쳐요.",
+      "윗단을 자른 종이컵에 반죽을 채워 타르트 밑단을 만들어요.",
+      "맥심 용액과 계란을 섞어 만든 커스터드 크림(맥심 무스)을 타르트에 넣고 냉장고에서 굳혀요!"
+    ]
+  },
+  affogato: {
+    title: "🍨 카라멜 아포가토",
+    ingredients: "맥심 커피스틱, 메가톤 아이스크림, 빵빠레 아이스크림, 물",
+    steps: [
+      "메가톤 아이스크림을 물에 녹여요.",
+      "녹인 위에 맥심을 부어 잘 섞어줘요.",
+      "마지막으로 빵빠레 아이스크림을 살포시 올려 마무리!"
+    ]
+  },
+  pudding: {
+    title: "🍮 맥심 푸딩",
+    ingredients: "맥심 커피스틱, 마이구미, 물, 종이컵",
+    steps: [
+      "마이구미를 전자레인지에 돌려 녹인 물을 준비해요.",
+      "녹인 물에 맥심을 타서 잘 섞어요.",
+      "종이컵에 부어 냉장고에서 굳히면 완성!"
+    ]
+  },
+  dalgona: {
+    title: "☕ 달고나 커피",
+    author: "@coffee_holic",
+    ingredients: "맥심 커피스틱, 따뜻한 물, 우유 (또는 차가운 커피)",
+    steps: [
+      "맥심 용액을 3000번 저어 부드러운 달고나 크림을 만들어요.",
+      "맥심 커피 위에 달고나 크림을 얹어 완성!"
+    ]
+  },
+  yogurtIce: {
+    title: "🍦 맥심 요거트 아이스크림",
+    author: "@morning_bear",
+    ingredients: "요플레, 맥심 커피스틱, 아이스크림 틀, 막대",
+    steps: [
+      "요플레에 맥심 용액을 섞어 맥심 크림을 만들어요.",
+      "아이스크림 틀에 맥심 크림을 4/5 지점까지 채우고, 나머지는 일반 요플레로 덮어요.",
+      "막대를 꽂아 냉동고에서 얼리면 완성!"
+    ]
+  }
+};
+
+// ---------- STATE ----------
+const state = {
+  treatsFound: 0,
+  recipesFound: new Set(),
+  player: { x: 50, y: 50 } // percent
+};
+
+// ---------- SCENE NAV ----------
+function goToScene(id) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // Trigger scene-specific fairy hints
+  if (id === 'scene-forest') setTimeout(showForestHint, 600);
+  if (id === 'scene-house') setTimeout(showHouseHint, 600);
+}
+
+// ---------- TOAST ----------
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ---------- FAIRY DIALOGUE ----------
+function setFairyMessage(bubbleId, text, hold=4500) {
+  const bubble = document.getElementById(bubbleId);
+  if (!bubble) return;
+  bubble.style.opacity = '0';
+  setTimeout(() => {
+    bubble.innerHTML = text;
+    bubble.style.opacity = '1';
+  }, 200);
+}
+
+function showForestHint() {
+  setFairyMessage('fairyBubble',
+    '숲 속에 <b>3개의 과자</b>가 노랗게 반짝이고 있어! ✨<br>모두 찾아 클릭해봐 🍪');
+}
+
+function showHouseHint() {
+  setFairyMessage('houseFairyBubble',
+    '아래 <b>조이스틱</b>으로 그레텔을 움직여봐! 🕹️<br>노랗게 빛나는 <b>3가지 디저트</b>를 모두 찾아줘!');
+}
+
+// ---------- TREATS (Forest) ----------
+function collectTreat(el) {
+  if (el.classList.contains('collected')) return;
+  el.classList.add('collected');
+  state.treatsFound++;
+  const pct = (state.treatsFound / 3) * 100;
+  document.getElementById('treatProgress').style.width = pct + '%';
+  document.getElementById('treatCount').textContent = `${state.treatsFound} / 3`;
+
+  if (state.treatsFound === 1) {
+    setFairyMessage('fairyBubble', '와! <b>하나 발견!</b> 🎉<br>2개 더 찾아봐!');
+  } else if (state.treatsFound === 2) {
+    setFairyMessage('fairyBubble', '거의 다 왔어! <b>하나만 더!</b> ✨');
+  } else if (state.treatsFound === 3) {
+    setFairyMessage('fairyBubble', '🎊 모두 찾았어!<br>드디어 <b>과자집</b>에 도착했어!');
+    setTimeout(() => {
+      document.getElementById('entrance-popup').classList.add('active');
+    }, 1200);
+  }
+}
+
+// ---------- HOUSE ENTRANCE ----------
+function enterHouse() {
+  document.getElementById('entrance-popup').classList.remove('active');
+  goToScene('scene-house');
+}
+
+// ---------- RECIPE DISCOVERY ----------
+function findRecipe(key) {
+  if (state.recipesFound.has(key)) return;
+  state.recipesFound.add(key);
+
+  // Mark icon as found
+  const icon = document.querySelector(`.recipe-icon[data-recipe="${key}"]`);
+  if (icon) icon.classList.add('found');
+
+  // Light up slot
+  const slot = document.getElementById(`slot-${key}`);
+  if (slot) slot.classList.add('found');
+
+  // Open recipe popup
+  showRecipe(key);
+
+  // Update fairy
+  const remaining = 3 - state.recipesFound.size;
+  if (remaining > 0) {
+    setFairyMessage('houseFairyBubble', `좋아! 비밀 레시피 발견! 📜<br><b>${remaining}개 더</b> 찾아봐!`);
+  } else {
+    setFairyMessage('houseFairyBubble', '🎉 모든 비밀 레시피를 찾았어!<br>이제 너만의 레시피를 공개할 시간이야!');
+    setTimeout(() => {
+      document.getElementById('complete-popup').classList.add('active');
+    }, 1800);
+  }
+}
+
+function showRecipe(key) {
+  const r = RECIPES[key];
+  document.getElementById('recipe-title').textContent = r.title;
+  document.getElementById('recipe-ingredients').innerHTML =
+    `<b>📋 재료</b><br>${r.ingredients}`;
+  const ol = document.getElementById('recipe-steps');
+  ol.innerHTML = '';
+  r.steps.forEach(s => {
+    const li = document.createElement('li');
+    li.textContent = s;
+    ol.appendChild(li);
+  });
+  document.getElementById('recipe-popup').classList.add('active');
+}
+
+function closeRecipe() {
+  document.getElementById('recipe-popup').classList.remove('active');
+}
+
+// ---------- COMMUNITY ----------
+function goToCommunity() {
+  document.getElementById('complete-popup').classList.remove('active');
+  goToScene('scene-community');
+}
+
+function publishRecipe() {
+  const name = document.getElementById('myRecipeName').value.trim();
+  const nick = document.getElementById('myNickname').value.trim();
+  const body = document.getElementById('myRecipeBody').value.trim();
+  if (!name || !nick || !body) {
+    toast('⚠️ 모든 칸을 채워주세요!');
+    return;
+  }
+  // Append new card to gallery
+  const gallery = document.getElementById('recipeGallery');
+  const card = document.createElement('div');
+  card.className = 'gallery-card-item static-card';
+  card.innerHTML = `
+    <div class="gallery-icon">🌟</div>
+    <div class="gallery-meta">
+      <span class="gallery-author">@${nick}</span>
+      <span class="gallery-title">${name}</span>
+    </div>
+  `;
+  card.onclick = () => {
+    document.getElementById('recipe-title').textContent = `🌟 ${name}`;
+    document.getElementById('recipe-ingredients').innerHTML =
+      `<b>👤 by @${nick}</b>`;
+    const ol = document.getElementById('recipe-steps');
+    ol.innerHTML = '';
+    body.split('\n').filter(x=>x.trim()).forEach(s => {
+      const li = document.createElement('li');
+      li.textContent = s;
+      ol.appendChild(li);
+    });
+    document.getElementById('recipe-popup').classList.add('active');
+  };
+  gallery.appendChild(card);
+
+  document.getElementById('myRecipeName').value = '';
+  document.getElementById('myNickname').value = '';
+  document.getElementById('myRecipeBody').value = '';
+
+  toast('🎉 레시피가 전체공개로 등록되었어요!');
+}
+
+function openCommunityRecipe(key) {
+  const r = RECIPES[key];
+  // Reveal the card
+  document.querySelectorAll(`.hidden-recipe`).forEach(c => {
+    if (c.getAttribute('onclick').includes(`'${key}'`)) {
+      c.classList.add('revealed');
+      const titleEl = c.querySelector('.gallery-title');
+      if (titleEl) titleEl.textContent = r.title.replace(/^[^\s]+\s/, '');
+    }
+  });
+
+  document.getElementById('recipe-title').textContent = r.title;
+  document.getElementById('recipe-ingredients').innerHTML =
+    `<b>👤 by ${r.author}</b><br><br><b>📋 재료</b><br>${r.ingredients}`;
+  const ol = document.getElementById('recipe-steps');
+  ol.innerHTML = '';
+  r.steps.forEach(s => {
+    const li = document.createElement('li');
+    li.textContent = s;
+    ol.appendChild(li);
+  });
+  document.getElementById('recipe-popup').classList.add('active');
+}
+
+// ============================================================
+// VIRTUAL JOYSTICK (House scene)
+// ============================================================
+(function initJoystick() {
+  const base = document.getElementById('joystickBase');
+  const stick = document.getElementById('joystickStick');
+  if (!base || !stick) return;
+
+  let dragging = false;
+  let baseRect = null;
+  let direction = { x: 0, y: 0 };
+
+  function start(e) {
+    dragging = true;
+    baseRect = base.getBoundingClientRect();
+    e.preventDefault();
+  }
+  function move(e) {
+    if (!dragging) return;
+    const point = e.touches ? e.touches[0] : e;
+    const cx = baseRect.left + baseRect.width/2;
+    const cy = baseRect.top + baseRect.height/2;
+    let dx = point.clientX - cx;
+    let dy = point.clientY - cy;
+    const max = baseRect.width/2 - 30;
+    const dist = Math.hypot(dx, dy);
+    if (dist > max) { dx = dx/dist*max; dy = dy/dist*max; }
+    stick.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    direction.x = dx / max;
+    direction.y = dy / max;
+  }
+  function end() {
+    dragging = false;
+    stick.style.transform = 'translate(-50%, -50%)';
+    direction.x = 0; direction.y = 0;
+  }
+
+  base.addEventListener('mousedown', start);
+  document.addEventListener('mousemove', move);
+  document.addEventListener('mouseup', end);
+  base.addEventListener('touchstart', start, {passive:false});
+  document.addEventListener('touchmove', move, {passive:false});
+  document.addEventListener('touchend', end);
+
+  // Game loop: move player based on joystick direction
+  const player = document.getElementById('player');
+  function loop() {
+    if (player && document.getElementById('scene-house').classList.contains('active')) {
+      const speed = 0.6; // % per frame
+      state.player.x += direction.x * speed;
+      state.player.y += direction.y * speed;
+      state.player.x = Math.max(5, Math.min(95, state.player.x));
+      state.player.y = Math.max(15, Math.min(88, state.player.y));
+      player.style.left = state.player.x + '%';
+      player.style.top = state.player.y + '%';
+
+      // Check collision with recipe icons
+      document.querySelectorAll('.recipe-icon:not(.found)').forEach(icon => {
+        const r = icon.getBoundingClientRect();
+        const p = player.getBoundingClientRect();
+        const dx = (r.left + r.width/2) - (p.left + p.width/2);
+        const dy = (r.top + r.height/2) - (p.top + p.height/2);
+        if (Math.hypot(dx, dy) < 70) {
+          // Show subtle hover hint
+          icon.style.transform = 'scale(1.2) translateY(-6px)';
+        } else {
+          icon.style.transform = '';
+        }
+      });
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ============================================================
+// AUTO FAIRY HINTS (rotating tips)
+// ============================================================
+const forestHints = [
+  '숲 속에 <b>3개의 과자</b>가 노랗게 반짝이고 있어! ✨ 모두 찾아봐!',
+  '🔍 <b>나무 사이</b>나 <b>풀숲</b>을 잘 살펴봐!',
+  '노란빛이 도는 건 다 <b>맥심의 단서</b>야! 🍪'
+];
+const houseHints = [
+  '🕹️ <b>조이스틱을 드래그</b>해서 그레텔을 움직여봐!',
+  '집 안에 <b>맥심무스 타르트</b>, <b>카라멜 아포가토</b>, <b>맥심 푸딩</b>이 숨어있어!',
+  '✨ <b>노랗게 빛나는 아이콘</b>이 비밀 레시피야!'
+];
+let forestIdx = 0, houseIdx = 0;
+setInterval(() => {
+  if (document.getElementById('scene-forest').classList.contains('active') && state.treatsFound < 3) {
+    forestIdx = (forestIdx + 1) % forestHints.length;
+    setFairyMessage('fairyBubble', forestHints[forestIdx]);
+  }
+}, 8000);
+setInterval(() => {
+  if (document.getElementById('scene-house').classList.contains('active') && state.recipesFound.size < 3) {
+    houseIdx = (houseIdx + 1) % houseHints.length;
+    setFairyMessage('houseFairyBubble', houseHints[houseIdx]);
+  }
+}, 8000);
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
